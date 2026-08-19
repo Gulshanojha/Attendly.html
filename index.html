@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendly — Attendance Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">✓</div><div><b>Attendly</b><span>Attendance Tracker</span></div></div>
+      <nav>
+        <button class="nav-btn active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-btn" data-page="timetable">◷ <span>Timetable</span></button>
+        <button class="nav-btn" data-page="subjects">▤ <span>Subjects</span></button>
+        <button class="nav-btn" data-page="history">◴ <span>Attendance History</span></button>
+      </nav>
+      <div class="sidebar-note">
+        <b>Tip</b>
+        <p>Mark each class as Present or Absent. Your attendance is saved automatically in this browser.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="todayLabel"></p>
+        </div>
+        <button class="primary" onclick="openClassModal()">+ Add Class</button>
+      </header>
+
+      <section id="dashboard" class="page active"></section>
+      <section id="timetable" class="page"></section>
+      <section id="subjects" class="page"></section>
+      <section id="history" class="page"></section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><h2 id="modalTitle">Add Class</h2><button onclick="closeModal()">×</button></div>
+      <form id="classForm">
+        <input type="hidden" id="editId">
+        <label>Subject<input id="subject" required placeholder="e.g. Mathematics"></label>
+        <label>Day<select id="day" required></select></label>
+        <div class="two">
+          <label>Start time<input id="start" type="time" required></label>
+          <label>End time<input id="end" type="time" required></label>
+        </div>
+        <label>Room / Faculty <input id="room" placeholder="Optional"></label>
+        <div class="modal-actions"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button class="primary">Save Class</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
