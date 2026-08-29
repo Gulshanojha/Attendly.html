@@ -14,9 +14,9 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&l
 function dateKey(d=new Date()){return d.toISOString().slice(0,10)}
 function todayName(){return DAYS[new Date().getDay()-1]||"Sunday"}
 function fmtTime(t){let [h,m]=t.split(":");h=+h;return `${h%12||12}:${m} ${h>=12?"PM":"AM"}`}
-function key(c,date=dateKey()){return `${date}_${c.id}`}
-function status(c,date=dateKey()){return state.attendance[key(c,date)]||"pending"}
-function mark(c,st,date=dateKey()){state.attendance[key(c,date)]=st;save();render();toast(st==="present"?"Marked present":"Marked absent")}
+function key(id,date=dateKey()){return `${date}_${id}`}
+function status(c,date=dateKey()){return state.attendance[key(c.id,date)]||"pending"}
+function mark(id,st,date=dateKey()){state.attendance[key(id,date)]=st;save();render();toast(st==="present"?"Marked present":"Marked absent")}
 function classesToday(){return state.classes.filter(c=>c.day===todayName()).sort((a,b)=>a.start.localeCompare(b.start))}
 function allSubjects(){return [...new Set(state.classes.map(c=>c.subject))].sort()}
 function stats(subject){
